@@ -86,6 +86,7 @@ Grid2.PlayerBuffs = {
 		976, 10957, 10958, -- Shadow Protection
 		27683, -- Prayer of Shadow Protection
 		15271, -- Spirit Tap
+		1240826, 1240827, 1240848, 1240849, 1240918, 1240919, 1313379,	1313381, -- Prayer of mending
 	},
 	["WARLOCK"] = {
 		7870, -- lesser invisibility
@@ -112,7 +113,8 @@ Grid2.PlayerBuffs = {
 		16870, -- Clearcasting
 		20655, -- Barkskin
 		5215, 6783, 9913, -- Prowl
-		1126, 5232, 5234, 6756, 8907, 9884, 9885, 16878, 24752, -- Mark of the Wild
+		1126, 5232, 5234, 6756, 8907, 9884, 9885, 16878, 24752, 364163, -- Mark of the Wild
+		17050, 17051, 17053, 17054, 17055, -- Improved Mark of the Wild
 		16914, 17401, 17402, 27530, -- Hurricane
 		783, -- Travel Form
 		24907, -- Moonkin Aura
@@ -132,7 +134,7 @@ Grid2.PlayerBuffs = {
 		16188, 17116, 29274, -- Nature's Swiftness
 		29166, -- Innervate
 		467, 782, 1075, 8914, 9756, 9910, 16877, -- Thorns
-		17050, 17051, 17053, 17054, 17055, -- Improved Mark of the Wild
+		408120,	409810, --Wild Grow
 	},
 	["ROGUE"] = {
 		1966, 6768, 8637, 11303, 25302, -- Feint

@@ -4,7 +4,8 @@ local pairs = pairs
 local C_Timer_After = C_Timer.After
 local ShouldAurasBeSecret = C_Secrets.ShouldAurasBeSecret
 local UnitIsPlayer = UnitIsPlayer
-local UnitCanAttack = UnitCanAttack
+local UnitCanAssist = UnitCanAssist
+local UnitIsVisible = UnitIsVisible
 local GetSpellTexture = C_Spell.GetSpellTexture
 local GetUnitAuraBySpellID = C_UnitAuras.GetUnitAuraBySpellID
 local GetAuraDataBySpellName = C_UnitAuras.GetAuraDataBySpellName
@@ -14,13 +15,13 @@ local status = { GetColor = Grid2.statusLibrary.GetColor }
 
 local function GetFilterFunc(dbx)
 	if dbx.onlyFriendly and dbx.onlyPlayers then
-		return function(unit, spell, func) return not UnitIsPlayer(unit) or UnitCanAttack("player", unit) or func(unit, spell, 'HELPFUL')~=nil; end
+		return function(unit) return not UnitIsPlayer(unit) or not UnitCanAssist("player", unit) end
 	elseif dbx.onlyFriendly then
-		return function(unit, spell, func) return UnitCanAttack("player", unit) or func(unit, spell, 'HELPFUL')~=nil; end
+		return function(unit) return not UnitCanAssist("player", unit) end
 	elseif dbx.onlyPlayers then
-		return function(unit, spell, func) return not UnitIsPlayer(unit) or func(unit, spell, 'HELPFUL')~=nil; end
+		return function(unit) return not UnitIsPlayer(unit) end
 	else
-		return function(unit, spell, func) return func(unit, spell, 'HELPFUL')~=nil end
+		return nil
 	end
 end
 
@@ -30,7 +31,7 @@ function status:UpdateUnitCache(unit, update)
 		local filterFunc = self.filterFunc
 		new_cache = true
 		for spell, func in pairs(self.spells) do
-			if filterFunc(unit, spell, func) then
+			if not UnitIsVisible(unit) or func(unit, spell, 'HELPFUL')~=nil or (filterFunc and filterFunc(unit)) then
 				new_cache = nil
 				break
 			end
