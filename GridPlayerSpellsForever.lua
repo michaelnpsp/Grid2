@@ -86,6 +86,7 @@ Grid2.PlayerBuffs = {
 		976, 10957, 10958, -- Shadow Protection
 		27683, -- Prayer of Shadow Protection
 		15271, -- Spirit Tap
+		41637, 401859, 401863, 401877, 401880, 401882, 402832,	-- Prayer of mending
 		1240826, 1240827, 1240848, 1240849, 1240918, 1240919, 1313379,	1313381, -- Prayer of mending
 	},
 	["WARLOCK"] = {
@@ -114,6 +115,7 @@ Grid2.PlayerBuffs = {
 		20655, -- Barkskin
 		5215, 6783, 9913, -- Prowl
 		1126, 5232, 5234, 6756, 8907, 9884, 9885, 16878, 24752, 364163, -- Mark of the Wild
+		21849, 21850, -- Gift of the Wild
 		17050, 17051, 17053, 17054, 17055, -- Improved Mark of the Wild
 		16914, 17401, 17402, 27530, -- Hurricane
 		783, -- Travel Form
