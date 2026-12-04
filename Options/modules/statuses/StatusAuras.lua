@@ -311,9 +311,14 @@ local function get_full_spellname(spellID)
 	return (rank and rank~='') and string.format("%s(%s)", spellName, rank) or spellName
 end
 
-local function get_similar_spells(typ, spell)
-	local spellID = tonumber(spell)
-	return typ~='mdebuffs' and Grid2:GetSimilarPlayerBuffs(spellID) or {spellID or spell}
+local function add_similar_spells(typ, spell, spells)
+	local spellID, empty = tonumber(spell), #spells==0
+	local result = typ~='mdebuffs' and Grid2:GetSimilarPlayerBuffs(spellID) or {spellID or spell}
+	for _,spell in ipairs(result) do
+		if empty or not tContains(spells,spell) then
+			table.insert(spells, spell)
+		end
+	end
 end
 
 local function spells_are_valid(auras)
@@ -714,9 +719,7 @@ function Grid2Options:MakeStatusAuraListOptions(status, options)
 			local _, spell = string.match(value, "^(.-[@#>])(.*)$")
 			spell = strtrim(spell or value)
 			if #spell>0 then
-				for _,spell in pairs(get_similar_spells(status.dbx.type, spell)) do
-					table.insert(status.dbx.auras, spell)
-				end
+				add_similar_spells(status.dbx.type, spell, status.dbx.auras)
 				if status.dbx.type=='mbuff-missing' then
 					status.dbx.texture = self:GetTextureFromSpells(status.dbx.auras)
 				end

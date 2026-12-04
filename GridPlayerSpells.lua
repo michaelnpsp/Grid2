@@ -37,8 +37,15 @@ function Grid2:GetSimilarPlayerBuffs(spell)
 		end
 	end
 	self.GetSimilarPlayerBuffs = function(self,spell)
-		local spellName = type(spell)=='number' and GetSpellName(spell) or spell
-		return self.PlayerBuffsReverse[spellName]
+		if type(spell)=='number' then
+			local spells = self.PlayerBuffsReverse[ GetSpellName(spell) ]
+			if spells and not tContains(spells,spell) then
+				spells[#spells+1] = spell
+			end
+			return spells
+		else
+			return self.PlayerBuffsReverse[ spell ]
+		end
 	end
 	return self:GetSimilarPlayerBuffs(spell)
 end

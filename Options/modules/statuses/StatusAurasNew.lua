@@ -28,13 +28,17 @@ do
 		end
 	end
 
-	local function GetAuras(new_spell, allowNames)
+	local function GetBuffs(new_spell, allowNames)
 		local spells = Grid2:GetSimilarPlayerBuffs(new_spell)
 		if spells then
 			return Grid2.CopyTable(spells)
 		else
 			return (allowNames or type(new_spell) == 'number') and {new_spell} or {}
 		end
+	end
+
+	local function CheckBuffs()
+		return new_type~='mbuff' or type(new_spell)=='number'
 	end
 
 	Grid2Options:RegisterStatusCategoryOptions("buff", {
@@ -134,11 +138,11 @@ do
 				end
 				-- single buff, store specified spellID
 				if new_type=='mbuff' then
-					dbx.auras = GetAuras(new_spell)
+					dbx.auras = GetBuffs(new_spell,false)
 					dbx.aura_filter = dbx.aura_filter or {}
 					dbx.aura_filter.candidateFilters = { includeSpellIDs = true }
 				elseif new_type=='mbuff-missing' then
-					dbx.auras = GetAuras(new_spell, true)
+					dbx.auras = GetBuffs(new_spell, true)
 					dbx.texture = Grid2Options:GetTextureFromSpells(dbx.auras)
 				end
 				-- create status
@@ -151,7 +155,7 @@ do
 				Reset()
 			end,
 			disabled = function()
-				return not GetKey()
+				return not ( CheckBuffs() and GetKey() )
 			end,
 		},
 	} )
