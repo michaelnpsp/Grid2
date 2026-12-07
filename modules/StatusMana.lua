@@ -131,7 +131,7 @@ function Power:UpdateDB()
 	self.IsActive = self.filtered and self.IsActiveFilter or self.IsActiveStandard
 	self.UpdateUnitPower = self.filtered and self.UpdateUnitPowerFilter or self.UpdateIndicatorsFromEvent
 	fmtPercent = Grid2.db.profile.formatting.percentFormat
-	PowerFmtFunc, PowerFmtData = Grid2:GetNumbersFormatFunction()
+	PowerFmtFunc, PowerFmtData = Grid2:GetNumbersFormatFunction(dbx.displayRawNumbers)
 end
 
 Grid2.setupFunc["power"] = function(baseKey, dbx)
@@ -215,7 +215,7 @@ local function Mana_GetText(self, unit)
 end
 
 local function Mana_UpdateDB(self)
-	ManaFmtFunc, ManaFmtData = Grid2:GetNumbersFormatFunction()
+	ManaFmtFunc, ManaFmtData = Grid2:GetNumbersFormatFunction(self.dbx.displayRawNumbers)
 	self.UpdateUnitPower = self.filtered and Mana_UpdateUnitPowerF or Mana_UpdateUnitPower
 	if not self.dbx.displayType then -- false|nil = display mana only when is primary resource (standard behaviour)
 		self.IsActive = self.filtered and Mana_IsActivePrimaryF or Mana_IsActivePrimary

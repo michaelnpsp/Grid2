@@ -42,6 +42,19 @@ local function ManaOptions(self, status, options, optionParams)
 			status:UpdateAllUnits()
 		end,
 	}
+	options.separator = { type = "header",	order = 129, name = "" }
+	options.displayRawNumbers = {
+		type = "toggle",
+		tristate = false,
+		width = "full",
+		order = 130,
+		name = L["Abbreviate Large Numbers"],
+		get = function () return not status.dbx.displayRawNumbers end,
+		set = function (_, v)
+			status.dbx.displayRawNumbers = not v or nil
+			status:Refresh()
+		end,
+	}
 end
 
 Grid2Options:RegisterStatusOptions("mana","mana",  ManaOptions, {
@@ -61,7 +74,23 @@ Grid2Options:RegisterStatusOptions("lowmana",  "mana", Grid2Options.MakeStatusCo
 Grid2Options:RegisterStatusOptions("poweralt", "mana", Grid2Options.MakeStatusColorOptions, {
 	titleIcon = "Interface\\Icons\\Inv_potion_34"
 })
-Grid2Options:RegisterStatusOptions("power",    "mana", Grid2Options.MakeStatusColorOptions, {
+
+Grid2Options:RegisterStatusOptions("power",    "mana", function(self, status, options, optionParams)
+	self:MakeStatusColorOptions(status, options, optionParams)
+	options.separator = { type = "header",	order = 129, name = "" }
+	options.displayRawNumbers = {
+		type = "toggle",
+		tristate = false,
+		width = "full",
+		order = 130,
+		name = L["Abbreviate Large Numbers"],
+		get = function () return not status.dbx.displayRawNumbers end,
+		set = function (_, v)
+			status.dbx.displayRawNumbers = not v or nil
+			status:Refresh()
+		end,
+	}
+end, {
 	color1 = L["Mana"],
 	colorDesc1 = L["Mana"],
 	color2 = L["Rage"],
@@ -86,3 +115,6 @@ Grid2Options:RegisterStatusOptions("power",    "mana", Grid2Options.MakeStatusCo
 	titleIcon = "Interface\\Icons\\Inv_potion_33",
 	unitFilter = true,
 })
+
+
+
