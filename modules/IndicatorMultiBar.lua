@@ -202,7 +202,7 @@ local function Bar_Layout(self, parent)
 			local status = self.bstatuses[i]
 			texture.SetMultibarValue = (status and status.GetValueMinMax and SetMultibarMinMaxValue) or SetMultibarPercentValue
 			texture:SetSize( width, height )
-			texture:SetPoint( setup.pointFrom, prevTex, prevPnt )
+			texture:SetPoint( setup.pointFrom, prevTex, prevPnt, setup.adjustX, setup.adjustY )
 			prevTex = textureReal
 			prevPnt = setup.pointTo
 			texture.interpol = setup.interpol
@@ -269,6 +269,8 @@ local function Bar_UpdateDB(self)
 	local texColor     = dbx.textureColor.r and dbx.textureColor
 	local alignPoint   = POINTS[orientation][not dbx.reverseFill]
 	local opositePoint = POINTS.OPOSITE
+	local adjustX      = (alignPoint == 'LEFT' and -0.1 or alignPoint =='RIGHT' and 0.1) or 0 -- ugly fix for occasinal 1 pixel gap between bars
+	local adjustY      = (alignPoint == 'TOP' and 0.1 or alignPoint =='BOTTOM' and -0.1) or 0 -- ugly fix for occasinal 1 pixel gap between bars
 	self.backColor     = backColor
 	self.foreColor     = dbx.invertColor and backColor or texColor
 	self.orientation   = orientation
@@ -290,6 +292,8 @@ local function Bar_UpdateDB(self)
 		reverse   =  not ( not self.reverseFill == not dbx.reverseMainBar ),
 		pointFrom  = dbx.reverseMainBar and opositePoint[alignPoint] or alignPoint,
 		pointTo    = dbx.reverseMainBar and alignPoint or opositePoint[alignPoint],
+		adjustX    = 0,
+		adjustY    = 0,
 		interpol   = dbx.interpolation or 0,
 		opacity    = dbx.textureColor.a,
 		color      = self.foreColor,
@@ -306,6 +310,8 @@ local function Bar_UpdateDB(self)
 			prevBar   = (setup.prevBar and setup.prevBar<=i and setup.prevBar) or nil,
 			pointFrom = (setup.glowLine and 'CENTER') or (setup.reverse and opositePoint[alignPoint] or alignPoint),
 			pointTo   = setup.reverse and alignPoint or opositePoint[alignPoint],
+			adjustX   = setup.reverse and 0 or adjustX,
+			adjustY   = setup.reverse and 0 or adjustY,
 			interpol  = setup.interpolation or 0,
 			opacity   = setup.color.a,
 			color     = setup.color.r and setup.color or self.foreColor,
